@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop</title>
+
+<style>
+     /* =========================================================
+   FOUNTAIN SELAR: shop.html (mobile first)
+   Phone layout is the default. Wider screens are added
+   with @media (min-width: ...) at the bottom.
+   Same colours as before. No class or id your JS uses is
+   renamed or removed, and nothing here sets display with
+   !important, so your style.display = "none" still works.
+   ========================================================= */
+
+/* 1. TOKENS */
+:root{
+  --main-font : system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --brand-green : #15803d;
+  --brand-green-dark :#166534;
+  --brand-leaf : #83b441;
+  --brand-leaf-dark: #6a9334;
+  --brand-orange : #ec6c00;
+  --brand-green-mint : #d1fae5;
+  --brand-page : #f1f1f2;
+  --brand-ink : #1f2937;
+  --brand-line : #d9dadc;
+  --brand-accent : #c2410c;
+  --brand-red : #b91c1c;
+  --brand-red-mint : #fee2e2;
+  --brand-yellow : #b45309;
+  --brand-yellow-mint : #fef3c7;
+
+  /* Layout tokens. Change --gutter in a media query and the
+     header, chips and cards all move together. */
+  --gutter: 12px;
+  --page-max: 1200px;
+}
+
+/* 2. BASE */
+*, *::before, *::after{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; }
+body{
+  margin: 0;
+  font-family: var(--main-font);
+  color: var(--brand-ink);
+  background: var(--brand-page);
+  /* scrollbar-width: none; */
+}
+
+/* 3. HEADER (phone: two rows, like YouTube's top bar)
+   Row 1: logo left, icons right.  Row 2: full-width search. */
+header{ background-color: #fff; }
+.navbar{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: 8px;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 8px var(--gutter);
+}
+.logo{
+    display: flex;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand-green-dark);
+  cursor: pointer;
+  min-width: 0;
+}
+.logo img{
+    display: block;
+    height: auto;
+    width: clamp(140px, 45vw, 200px);
+    max-width: 100%;
+}
+
+/* Icons only on phones: font-size 0 hides the words, the svg
+   stays. Padding makes each icon a 44px tap target. */
+.navbar-icons{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  font-family: var(--main-font);
+  font-weight: 500;
+  color: #000;
+  margin-right: -10px;
+}
+.navbar-icons p{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 10px;
+  font-size: 0;
+  cursor: pointer;
+}
+header svg{
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  fill: #000;
+}
+
+/* Search: second row, full width, pill shaped */
+.search-box{
+  order: 3;                 /* after logo and icons */
+  grid-column: 1 / -1;      /* span both columns */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 999px;
+  background-color: var(--brand-page);
+}
+.search-box:focus-within{
+  outline: 2px solid var(--brand-green);
+  outline-offset: 1px;
+}
+.search-box svg{
+  width: 18px;
+  height: 18px;
+  fill: #000;
+}
+.search-box input{
+  flex: 1;
+  min-width: 0;             /* lets the input shrink inside flex */
+  height: 36px;
+  padding: 0;
+  font-family: var(--main-font);
+  font-size: 16px;          /* under 16px makes iPhones zoom in */
+  font-weight: 400;
+  text-overflow: ellipsis;  /* long placeholder ends with ... */
+  color: var(--brand-ink);
+  background-color: var(--brand-page);
+  border: none;
+  outline: none;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search-box input[type="search"]::-webkit-search-cancel-button{
+  filter: grayscale(1) brightness(0.35);
+  cursor: pointer;
+}
+.search-box button{
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 16px;
+  font-family: var(--main-font);
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--brand-orange);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.search-box button:focus-visible{
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+
+/* 4. CATEGORY BAR (YouTube-style chips)
+   Smaller padding, rounded rectangles, one scrolling line,
+   scrollbar hidden. The side padding lines the first chip up
+   with the cards below it. */
+.categories{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;            /* Firefox */
+  -ms-overflow-style: none;         /* old Edge */
+  -webkit-overflow-scrolling: touch;
+  padding-block: 8px;
+  padding-inline: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
+  font-family: var(--main-font);
+  background-color: #fff;
+  border-bottom: 1px solid var(--brand-line);
+}
+.categories::-webkit-scrollbar{ display: none; }   /* Chrome, Safari */
+
+.categories p{
+  position: relative;
+  flex-shrink: 0;                   /* chips never squash */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin: 0;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: #fff;
+  background-color: var(--brand-leaf);
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+/* The chip looks 32px tall, but the invisible ::after makes the
+   tappable area 44px. */
+.categories p::after{
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.categories p:active{ background-color: var(--brand-leaf-dark); }
+.categories svg{
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  fill: #000;
+}
+
+/* A plain link in your HTML: style it by its address so no HTML
+   change is needed. */
+body > a[href="./sell.html"]{
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 12px var(--gutter) 0;
+  padding: 0 16px;
+  font-family: var(--main-font);
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background-color: var(--brand-green);
+  border-radius: 8px;
+  display : none;
+}
+
+
+/* 5. PRODUCT GRID: exactly 2 columns on phones */
+.container{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));  /* minmax(0,..) stops long text widening a column */
+  gap: var(--gutter);
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--gutter);
+}
+
+/* 6. PRODUCT CARD */
+.card{
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 10px;
+  background-color: #fff;
+  border: 1px solid var(--brand-line);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.image-wrapper{ position: relative; }
+.image{
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background-color: var(--brand-page);
+}
+.circle{
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 24px;
+  color: var(--brand-page);
+  background-color: var(--brand-ink);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display : none;
+}
+.circle svg{
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+.circle:focus-visible{
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.remaining{
+  margin: 0;
+  padding: 2px 4px;
+  font-family: var(--main-font);
+  font-size: 12px;
+  text-align: center;
+  color: var(--brand-green);
+  background-color: var(--brand-green-mint);
+}
+
+/* padding on the wrapper, not on the clamped text */
+.productAbout-wrapper{ padding: 8px 8px 0; }
+.productAbout{
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  min-height: 2.7em;          /* always room for 2 lines, so prices line up */
+  font-family: var(--main-font);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--brand-ink);
+}
+
+.sellerRating-wrapper{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rating-wrapper{
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 6px 0 6px 8px;
+  font-size: smaller;
+}
+.rating, .reviews{
+  margin: 0;
+  font-size: smaller;
+  font-weight: normal;
+  line-height: 1;
+}
+.sellerName-wrapper{
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 0;               /* lets a long seller name shrink */
+  margin: 0;
+  padding: 6px 8px;
+}
+.sellerName-wrapper:hover{
+  text-decoration: underline;
+}
+.sellerName{
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--main-font);
+  font-size: smaller;
+  text-align: right;
+}
+
+.price{
+  margin: 0;
+  padding: 3px 8px;
+  font-family: var(--main-font);
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--brand-green-dark);
+  overflow-wrap: anywhere;    /* a huge price wraps instead of poking out */
+}
+.oldPriceTemplate-wrapper{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+}
+.oldPrice{
+  margin: 0;
+  font-family: var(--main-font);
+  font-size: 12px;
+  text-decoration: line-through;
+  color: var(--brand-ink);
+}
+.discount-percentage-wrapper{
+  margin: 0;
+  border-radius: 5px;
+  background-color: var(--brand-green);
+  color: #fff;
+  font-family: var(--main-font);
+}
+.discount-percentage{
+  margin: 0;
+  padding: 0 6px;
+  font-size: 11px;
+  text-align: center;
+}
+.cardAndWhatsapp{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.orderDiv{
+  display : flex;
+  justify-content: center;
+  min-height: 44px;
+  align-items: center;
+  font-family: var(--main-font); 
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background-color: var(--brand-green);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.orderDiv a, .orderDiv a:visited, .orderDiv a:active{
+  color : #fff;
+}
+.orderDiv a:hover{
+  color : #fff;
+  text-decoration: none;
+}
+
+
+/* 7. EMPTY RESULTS MESSAGE (your JS shows it with display: flex) */
+#noProductMessage{
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+#emptyMessage{
+  font-family: var(--main-font);
+  font-size: 1rem;
+  font-weight: 500;
+}
+#clearFilters{
+  min-height: 44px;
+  padding: 0 24px;
+  font-family: var(--main-font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  background-color: var(--brand-orange);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+#clearFilters:focus-visible{
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+
+/* 8. HOVER: only on devices with a real mouse (no sticky hover on phones) */
+@media (hover: hover){
+  .card:hover{
+    transform: scale(1.007);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  .categories p:hover{ background-color: var(--brand-leaf-dark); }
+  .search-box button:hover,
+  #clearFilters:hover{ opacity: 0.9; }
+}
+
+/* =========================================================
+   WIDER SCREENS (each block adds to the one before it)
+   600px  large phones sideways, small tablets  -> 3 columns
+   768px  iPad portrait                         -> 4 columns, one-row header
+   1024px iPad landscape, small laptops         -> 5 columns
+   1280px laptops and desktops                  -> 6 columns
+   ========================================================= */
+@media (min-width: 600px){
+  :root{ --gutter: 16px; }
+  .container{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px){
+  :root{ --gutter: 20px; }
+  .container{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* header: logo | search | icons in ONE row, with words back */
+  .logo{
+    height : auto;
+    width : 160px;
+    cursor: pointer;
+  }
+  .navbar{
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 24px;
+    padding-block: 10px;
+  }
+  .search-box{
+    order: 0;
+    grid-column: auto;
+    max-width: 560px;
+    justify-self: center;
+  }
+  .navbar-icons{ gap: 8px; }
+  .navbar-icons p{
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+
+  /* chips a little bigger */
+  .categories p{
+    height: 36px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  .categories p::after{ inset: -4px 0; }
+  .price{ font-size: 18px; }
+}
+
+@media (min-width: 1024px){
+  :root{ --gutter: 24px; }
+  .container{ grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1280px){
+  .container{ grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+</style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <!-- <img src="./public/sareraa_logo.png"/> -->logo
+            </div>
+            
+
+            <div class="search-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                </svg>
+                <input type="search" id="searchInput" placeholder="Search products, brands and categories..."/>
+                <button class="searchBtn" id="searchBtn">Search</button>
+            </div>
+
+            <div class="navbar-icons">
+                <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+                    </svg> Account</p>
+                <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                    <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94"/>
+                    </svg> Help</p>
+                <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart4" viewBox="0 0 16 16">
+                    <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l.5 2H5V5zM6 5v2h2V5zm3 0v2h2V5zm3 0v2h1.36l.5-2zm1.11 3H12v2h.61zM11 8H9v2h2zM8 8H6v2h2zM5 8H3.89l.5 2H5zm0 5a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/>
+                    </svg> Cart</p>
+            </div>
+            
+        </nav>
+    </header>
+    <main>
+        <div class="categories" id="categories">
+        <p id="all">All</p>
+        <p id="food"><svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" fill="none" stroke="currentColor" /><path d="M7 2v20" fill="none" stroke="currentColor" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" fill="none" stroke="currentColor"/></svg>Food</p>
+        <p id="clothing"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M314.56 48s-22.78 8-58.56 8s-58.56-8-58.56-8a32 32 0 0 0-10.57 1.8L32 104l16.63 88l48.88 5.52a24 24 0 0 1 21.29 24.58L112 464h288l-6.8-241.9a24 24 0 0 1 21.29-24.58l48.88-5.52L480 104L325.13 49.8a32 32 0 0 0-10.57-1.8"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M333.31 52.66a80 80 0 0 1-154.62 0"/></svg>Clothing & Fashion</p>
+        <p id="home">Home & Kitchen</p>
+        <p id="beauty"><svg xmlns="http://w3.org/2000/svg" width="200" height="220" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="140" width="40" height="60" rx="6" fill="none" stroke="currentColor"/><path d="M 42 140 L 42 55 L 58 38 L 58 140" fill="none" stroke="currentColor"/><path d="M 42 75 L 58 75" fill="none" stroke="currentColor"/><rect x="100" y="30" width="48" height="24" fill="none" stroke="currentColor"/><path d="M 115 54 L 137 30" fill="none" stroke="currentColor"/><rect x="92" y="54" width="64" height="146" rx="8" fill="none" stroke="currentColor"/><rect x="107" y="72" width="34" height="110" fill="none" stroke="currentColor"/></svg>Beauty & Personal Care</p>
+        <p id="tech"><svg xmlns="http://w3.org" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="28" height="48" rx="4" fill="none" stroke="currentColor"/><rect x="16" y="13" width="20" height="34" rx="1.5" fill="none" stroke="currentColor"/><circle cx="26" cy="51.5" r="1.5" fill="currentColor" stroke="none" /><circle cx="44" cy="40" r="11" fill="white" stroke="currentColor" stroke-width="2.5" /><circle cx="44" cy="40" r="4" /><line x1="44" y1="26" x2="44" y2="29" /><line x1="44" y1="51" x2="44" y2="54" /><line x1="30" y1="40" x2="33" y2="40" /><line x1="55" y1="40" x2="58" y2="40" /><line x1="34.1" y1="30.1" x2="36.2" y2="32.2" /><line x1="51.8" y1="47.8" x2="53.9" y2="49.9" /><line x1="53.9" y1="30.1" x2="51.8" y2="32.2" /><line x1="36.2" y1="47.8" x2="34.1" y2="49.9" /></svg>Tech</p>
+        <p id="services"><svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" fill="none" stroke="currentColor"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" fill="none" stroke="currentColor"/></svg>Services</p>
+        <p id="accessories"><svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z" fill="none" stroke="currentColor" /><path d="M3 12l9 5 9-5" fill="none" stroke="currentColor" /><path d="M14.7 15.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" transform="translate(4, 4) scale(0.55)" fill="none" stroke="currentColor" /></svg>Accessories & Materials</p>
+        <p id="others">Others</p>
+    </div>
+    </main>
+    <a href="./sell.html">Go to Form</a>
+    
+
+    <!-- TEMPLATE -->
+    <template id="cardTemplate">
+      <div class="cardAndWhatsapp">
+        <div class="card" >
+        <div class="image-wrapper">
+            <img class="image" src="./public/bag.webp" alt="a bag" loading="lazy"/>
+            <button type="button" class="circle" aria-label="Add to Cart"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
+            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+            </svg></button>
+        </div>
+        <div class="remaining-items"><p class="remaining">x items in stock</p></div>
+        <div class="productAbout-wrapper"><p class="productAbout">Trendy bags at super affordable prices. Stylish bags we've got something for everyone!</p></div>
+        <div class="sellerRating-wrapper">
+            <div class="rating-wrapper">
+                <p class="rating">★4.3</p>
+                <p class="reviews">(405)</p>
+            </div>
+                <div class="sellerName-wrapper"><p class="sellerName">Ayoola</p></div>
+            </div>
+        <div class="price-wrapper"><p class="price">₦299,644</p></div>
+        <div class="oldPriceTemplate-wrapper" >
+            <p class="oldPrice">₦409,848</p>
+            <div class="discount-percentage-wrapper">
+                <p class="discount-percentage">-26.9%</p>
+            </div>
+        </div>
+        </div>
+      <div class="orderDiv">
+        <a class="orderBtn" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+          <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+          </svg>Order On Whatsapp</a>
+      </div>
+    </div>
+    </template>
+
+    
+
+
+    <div id="noProductMessage">
+        <p id="emptyMessage">No products match your search.</p>
+        <button type="button" id="clearFilters">Clear Filters</button>
+    </div>
+    <div id="productList" class="container"></div>
+
+<script src="products.js"></script>
+<script>
+    const template = document.getElementById("cardTemplate");
+    const searchInput = document.getElementById("searchInput");
+    const allBtn = document.getElementById("all");
+    const productList = document.getElementById("productList");
+    const categories = document.getElementById("categories");
+    const searchBtn = document.getElementById("searchBtn");
+    const clearFilters = document.getElementById("clearFilters");
+    const noProductMessage = document.getElementById("noProductMessage");
+    const ORDER_KEY = "shop-order";
+
+    function buildWhatsappLink(number, message){
+        return "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+    }
+
+    function shuffle(list){
+      const copy = [...list];
+      for(let i = copy.length - 1; i>0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function getShopOrder(){
+      try{
+        const saved = sessionStorage.getItem(ORDER_KEY);
+        if(!saved){
+          const ids = JSON.parse(saved);
+          const currentIds = products.map(p => p.id).sort();
+          const savedSorted = [...ids].sort();
+          if(JSON.stringify(currentIds) === JSON.stringify(savedSorted)){
+            return ids;
+          }
+        }
+      }catch(e){
+        console.error("Could not reach saved order");
+      }
+        const fresh = shuffle(products.map(p=> p.id));
+        try{
+          sessionStorage.setItem(ORDER_KEY, JSON.stringify(fresh));
+        }catch(e){
+          console.error("Could not save order : ", e)
+        }
+        return fresh;
+    }
+      const order = getShopOrder();
+      const orderedProducts = [...products].sort(function(a,b){
+        return order.indexOf(a.id) - order.indexOf(b.id);
+      })
+    
+    renderProducts(orderedProducts);
+    function renderProducts(list) {
+        productList.textContent = "";
+        list.forEach(function (product) {
+        const priceInString = (product.price).toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
+
+        //CARD CODE
+        const card = template.content.cloneNode(true);
+          const orderLink = card.querySelector(".orderBtn");
+            if(product.whatsapp && /^234\d{10}$/.test(product.whatsapp)){
+                const message = `Hi, I'm interested in ${product.name} (${priceInString}) from Fountain Marketplace.`
+                orderLink.href = buildWhatsappLink(product.whatsapp, message);
+            }else{
+                orderLink.style.display = "none";
+            }
+            if (product.oldPrice === null) {
+                // TODO: hide this card's old price row, using card.querySelector(...)
+                card.querySelector(".oldPriceTemplate-wrapper").style.display = "none";
+                card.querySelector(".discount-percentage-wrapper").style.display = "none";
+            } else {
+                //format old price
+                const oldPriceInString = (product.oldPrice).toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
+                //work out the discount
+                const discount = Math.round(100*(product.oldPrice-product.price)/product.oldPrice);
+                //fill in both texts
+                card.querySelector(".oldPrice").textContent = oldPriceInString;
+                card.querySelector(".discount-percentage").textContent = `-${discount}%`;
+            }
+            // HIDING THE REVIEW'S DIV IF THERE ARE 0
+            if(Number(product.reviews) <= 0){
+                card.querySelector(".rating-wrapper").style.display = "none";
+            }else{
+                card.querySelector(".reviews").textContent = `(${product.reviews})`;
+            }
+            
+            if(product.stock > 1){
+                card.querySelector(".remaining").textContent = `${product.stock} items in stock`;
+            }
+            if(product.stock === 1){
+                card.querySelector(".remaining").textContent = `${product.stock} item in stock`;
+            }
+            if(product.stock <= 5){
+                card.querySelector(".remaining").style.color = "var(--brand-red)";
+                card.querySelector(".remaining").style.backgroundColor = "#fee2e2";
+            }
+            if(product.stock > 5 && product.stock <= 15){
+                card.querySelector(".remaining").style.color = "var(--brand-yellow)";
+                card.querySelector(".remaining").style.backgroundColor = "var(--brand-yellow-mint)";
+            }
+            const sellerWrapper = card.querySelector(".sellerName");
+            sellerWrapper.addEventListener("click", ()=>{
+              searchInput.value = product.seller;
+              applyFilters();
+              window.scrollTo({top:0, behavior : "smooth"});
+            })
+            card.querySelector(".image").src = product.image;
+            card.querySelector(".image").alt = product.name;
+            card.querySelector(".sellerName").textContent = `By ${product.seller}`;
+            card.querySelector(".productAbout").textContent = product.description;
+            card.querySelector(".rating").textContent = `★${product.rating}`;
+            card.querySelector(".price").textContent = priceInString;
+        productList.appendChild(card);
+
+    
+    });
+    }
+    
+    const container = document.getElementById("container");
+    let selectedCategory = "all"
+    
+
+    function scoreProduct(product, query){
+      const name = product.name.toLowerCase();
+      const seller = product.seller.toLowerCase();
+
+      if(name.startsWith(query)){return 4;}
+      if(seller.startsWith(query)){return 3;}
+      if(name.includes(query)){return 2;}
+      if(seller.includes(query)){return 1;}
+    }
+
+    function applyFilters(){
+      const query = searchInput.value.trim().toLowerCase();
+      console.log("HELLO, I RAN, query is, ", searchInput.value);
+      let results = orderedProducts.filter(function(product){
+        const matchesSearch = product.name.trim().toLowerCase().includes(query) || (product.seller || "").trim().toLowerCase().includes(query);
+        // const matchesCategory = selectedCategory === "all" || product.category.trim().toLowerCase().includes(selectedCategory);
+        const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+      })
+      if(query !== ""){
+        results = results
+        .map(p => ({product : p, score : scoreProduct(p, query)}))
+        .filter(item => item.score > 0)
+        .sort((a,b) => b.score - a.score)
+        .map(item => item.product)
+      }
+      if(results.length === 0){
+        noProductMessage.style.display = "flex";
+      }else{
+        noProductMessage.style.display = "none";
+      }
+      renderProducts(results);
+    }
+    
+    categories.addEventListener("click", (event)=>{
+        const clickedCategory = event.target.closest("p[id]");
+        if(clickedCategory){
+            selectedCategory = clickedCategory.id;
+            console.log("User clicked the ",selectedCategory, "category");
+            applyFilters();
+        }
+    })
+
+ 
+
+    const seenIds = new Set();
+    products.forEach(function(product){
+        if(seenIds.has(product.id)){
+            console.error("Duplicate product id : ", product.id);
+        }
+        seenIds.add(product.id);
+    })
+
+    searchInput.addEventListener("input", applyFilters)
+    searchBtn.addEventListener("click",()=>{
+      // searchInput.value = "";
+      applyFilters();
+      searchInput.blur();
+    })
+    clearFilters.addEventListener("click", ()=>{
+      searchInput.value = "";
+      selectedCategory = "all";
+      applyFilters();
+    });
+    allBtn.addEventListener("click", ()=>{
+      searchInput.value = "";
+      selectedCategory = "all";
+    })
+
+</script>
+</body>
+</html>
