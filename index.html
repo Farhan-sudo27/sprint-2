@@ -687,7 +687,7 @@ body > a[href="./sell.html"]{
 
     
 
-    <div id="go-to-top">↑</div>
+    <div id="go-to-top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
     <div id="noProductMessage">
         <p id="emptyMessage">No products match your search.</p>
         <button type="button" id="clearFilters">Clear Filters</button>
@@ -759,7 +759,7 @@ body > a[href="./sell.html"]{
         const card = template.content.cloneNode(true);
           const orderLink = card.querySelector(".orderBtn");
             if(product.whatsapp && /^234\d{10}$/.test(product.whatsapp)){
-                const message = `Hi, I'm interested in ${product.name} (${priceInString}) from Fountain Marketplace.`
+                const message = `Hello ${product.seller}, I'm interested in ${product.name} (${priceInString}).`
                 orderLink.href = buildWhatsappLink(product.whatsapp, message);
             }else{
                 orderLink.style.display = "none";
