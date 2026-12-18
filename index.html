@@ -659,7 +659,7 @@ body > a[href="./sell.html"]{
           <div class="colorBoxes-wrapper">
             <p class="available-colors">Available in: </p>
           </div>
-          <div class="sizes-wrapper">Sizes : </div>
+          <div class="sizes-wrapper">Available in : </div>
         </div>
         <div class="sellerRating-wrapper">
             <div class="rating-wrapper">
@@ -766,8 +766,8 @@ body > a[href="./sell.html"]{
             }
             if (product.oldPrice === null) {
                 // TODO: hide this card's old price row, using card.querySelector(...)
-                card.querySelector(".oldPriceTemplate-wrapper").style.display = "none";
-                card.querySelector(".discount-percentage-wrapper").style.display = "none";
+                card.querySelector(".oldPriceTemplate-wrapper").style.visibility = "hidden";
+                card.querySelector(".discount-percentage-wrapper").style.visibility = "hidden";
             } else {
                 //format old price
                 const oldPriceInString = (product.oldPrice).toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
