@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shop</title>
+    <title>Fountain Selar</title>
 
 <style>
      /* =========================================================
@@ -807,9 +807,9 @@ body > a[href="./sell.html"]{
             if(hoursSinceCreated > 23){
               card.querySelector(".new").style.display = "none";
             }
-            if(product.colors){
+            if(product.colors && !product.sizes){
               card.querySelector(".available-colors").style.display = "flex";
-              card.querySelector(".productAbout").style.setProperty("-webkit-line-clamp", "1");
+              card.querySelector(".productAbout").style.setProperty("-webkit-line-clamp", "2");
               if(product.colors.length > 0){
                 product.colors.forEach(function(color){
                   const colorBoxes = document.createElement("div");
@@ -822,9 +822,9 @@ body > a[href="./sell.html"]{
                 })
               }
             }
-            if(product.sizes){
+            if(product.sizes && !product.colors){
               card.querySelector(".sizes-wrapper").style.display = "flex";
-              card.querySelector(".productAbout").style.setProperty("-webkit-line-clamp", "1");
+              card.querySelector(".productAbout").style.setProperty("-webkit-line-clamp", "2");
               if(product.sizes.length > 0){
                 product.sizes.forEach(function(size){
                   const sizeBox = document.createElement("span");

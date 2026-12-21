@@ -1,4 +1,5 @@
 const products = [
+    //FK GADGETS
     {"id" : 1,
      "image" : "./public/fk-gadgets-iphone11-240000-64gb.jpg",
      "name" : "iPhone 11",
@@ -13,6 +14,7 @@ const products = [
      "whatsapp" : "2349026832829",
      "createdAt" : "2026-12-16T07:59:05.587Z",
     },
+    //Scent-Sational
     {"id" : 2,
      "image" : "./public/scent-sational-50ml-rave-now-8500.jpg",
      "name" : "50ml Rave Now Perfume",
@@ -84,5 +86,21 @@ const products = [
      "oldPrice" : null,
      "whatsapp" : "2347054891269",
      "createdAt" : "2026-12-18T20:23:01.141Z",
-    }
+    },
+    //Affordables
+    {"id" : 7,
+     "image" : "./public/affordabless-500ml-insulated-stainless-vacuum-5700.jpg",
+     "name" : "Insulated Stainless Vacuum Flask",
+     "seller" : "Affordabless",
+     "description" : "500ml Insulated Vacuum Flask with 2 mini cups",
+     "colors" : ["#324a5f", "#6e6e6e", "#8abfa5", "#e7c3ac", "#b3a294"],
+     "category" : "home",
+     "stock" : 6,
+     "rating" : 0,
+     "reviews" : 0,
+     "price" : 5700,
+     "oldPrice" : null,
+     "whatsapp" : "2347041439976",
+     "createdAt" : "2026-12-21T09:52:14.675Z",
+    },
 ]
