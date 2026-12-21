@@ -366,6 +366,8 @@ body > a[href="./sell.html"]{
 }
 .rating-wrapper{
   display: flex;
+  justify-content: space-evenly;
+  width : 100%;
   flex: 0 0 auto;
   align-items: center;
   gap: 4px;
@@ -373,6 +375,7 @@ body > a[href="./sell.html"]{
   padding: 6px 0 6px 8px;
   font-size: smaller;
 }
+.rating-and-reviews{display: flex; line-height: 1;}
 .rating, .reviews{
   margin: 0;
   font-size: smaller;
@@ -381,6 +384,7 @@ body > a[href="./sell.html"]{
 }
 .sellerName-wrapper{
   display: flex;
+  align-items: center;
   flex: 1;
   justify-content: flex-end;
   min-width: 0;               /* lets a long seller name shrink */
@@ -400,7 +404,12 @@ body > a[href="./sell.html"]{
   font-size: smaller;
   text-align: right;
 }
-
+.seller-logo{
+  width : 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+}
 .price{
   margin: 0;
   padding: 3px 8px;
@@ -663,11 +672,16 @@ body > a[href="./sell.html"]{
         </div>
         <div class="sellerRating-wrapper">
             <div class="rating-wrapper">
-                <p class="rating">★4.3</p>
-                <p class="reviews">(405)</p>
+                <div class="rating-and-reviews">
+                  <p class="rating">★4.3</p>
+                  <p class="reviews">(405)</p>
+                </div> 
+                <div class="sellerName-wrapper">
+                  <img class="seller-logo" src="./public/RodiyahH-logo.jpg"/>
+                  <p class="sellerName">Ayoola</p>
+                </div>       
             </div>
-                <div class="sellerName-wrapper"><p class="sellerName">Ayoola</p></div>
-            </div>
+        </div>
         <div class="price-wrapper"><p class="price">₦299,644</p></div>
         <div class="oldPriceTemplate-wrapper" >
             <p class="oldPrice">₦409,848</p>
@@ -779,7 +793,7 @@ body > a[href="./sell.html"]{
             }
             // HIDING THE REVIEW'S DIV IF THERE ARE 0
             if(Number(product.reviews) <= 0){
-                card.querySelector(".rating-wrapper").style.display = "none";
+                card.querySelector(".rating-wrapper").style.display = "flex";
             }else{
                 card.querySelector(".reviews").textContent = `(${product.reviews})`;
             }
@@ -790,11 +804,11 @@ body > a[href="./sell.html"]{
             if(product.stock === 1){
                 card.querySelector(".remaining").textContent = `${product.stock} item in stock`;
             }
-            if(product.stock <= 5){
+            if(product.stock <= 3){
                 card.querySelector(".remaining").style.color = "var(--brand-red)";
                 card.querySelector(".remaining").style.backgroundColor = "#fee2e2";
             }
-            if(product.stock > 5 && product.stock <= 15){
+            if(product.stock > 3 && product.stock <= 10){
                 card.querySelector(".remaining").style.color = "var(--brand-yellow)";
                 card.querySelector(".remaining").style.backgroundColor = "var(--brand-yellow-mint)";
             }
@@ -807,6 +821,10 @@ body > a[href="./sell.html"]{
             if(hoursSinceCreated > 23){
               card.querySelector(".new").style.display = "none";
             }
+            if(product.rating === 0 && product.reviews === 0){
+              card.querySelector(".rating-and-reviews").style.display = "none";
+            }
+            if(!product.sellerLogo){card.querySelector(".seller-logo").style.display = "none";}
             if(product.colors && !product.sizes){
               card.querySelector(".available-colors").style.display = "flex";
               card.querySelector(".productAbout").style.setProperty("-webkit-line-clamp", "2");
@@ -843,6 +861,7 @@ body > a[href="./sell.html"]{
             })
             card.querySelector(".image").src = product.image;
             card.querySelector(".image").alt = product.name;
+            card.querySelector(".seller-logo").src = product.sellerLogo;
             card.querySelector(".sellerName").textContent = `By ${product.seller}`;
             card.querySelector(".productAbout").textContent = product.description;
             card.querySelector(".rating").textContent = `★${product.rating}`;
