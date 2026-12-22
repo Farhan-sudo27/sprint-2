@@ -63,13 +63,16 @@ header{ background-color: #fff; position: sticky; top:0; z-index: 10;}
   padding: 8px var(--gutter);
 }
 .logo{
-    display: flex;
-  font-size: 1.25rem;
+  display: flex;
+  font-size: 16px;  /*1.25rem*/
   font-weight: 800;
   line-height: 1;
   color: var(--brand-green-dark);
   cursor: pointer;
   min-width: 0;
+}
+.logo:hover{
+  text-decoration: underline;
 }
 .logo img{
     display: block;
@@ -608,8 +611,8 @@ body > a[href="./sell.html"]{
 <body>
     <header>
         <nav class="navbar">
-            <div class="logo">
-                <!-- <img src="./public/sareraa_logo.png"/> -->logo
+            <div class="logo" id="logo">
+                <!-- <img src="./public/sareraa_logo.png"/> -->Sell on Here
             </div>
             
 
@@ -720,6 +723,8 @@ body > a[href="./sell.html"]{
     const clearFilters = document.getElementById("clearFilters");
     const noProductMessage = document.getElementById("noProductMessage");
     const goToTopBtn = document.getElementById("go-to-top");
+    const logo = document.getElementById("logo");
+
     const ORDER_KEY = "shop-order";
 
     function buildWhatsappLink(number, message){
@@ -762,6 +767,12 @@ body > a[href="./sell.html"]{
       const order = getShopOrder();
       const orderedProducts = [...products].sort(function(a,b){
         return order.indexOf(a.id) - order.indexOf(b.id);
+      })
+
+      logo.addEventListener("click",()=>{
+        const myWhatsapp = "2347053070155";
+        const myMessage = "Hello!, I'm interested in listing my products on your marketplace. Could you please let me know how to get started?";
+        window.location.href = buildWhatsappLink(myWhatsapp,myMessage);
       })
     
     renderProducts(orderedProducts);
