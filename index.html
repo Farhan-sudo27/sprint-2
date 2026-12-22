@@ -386,6 +386,7 @@ body > a[href="./sell.html"]{
   display: flex;
   align-items: center;
   flex: 1;
+  gap :0px;
   justify-content: flex-end;
   min-width: 0;               /* lets a long seller name shrink */
   margin: 0;
@@ -823,6 +824,8 @@ body > a[href="./sell.html"]{
             }
             if(product.rating === 0 && product.reviews === 0){
               card.querySelector(".rating-and-reviews").style.display = "none";
+            }else{
+              card.querySelector(".rating-and-reviews").style.display = "flex";
             }
             if(!product.sellerLogo){card.querySelector(".seller-logo").style.display = "none";}
             if(product.colors && !product.sizes){
