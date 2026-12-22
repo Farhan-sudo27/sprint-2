@@ -347,7 +347,7 @@ const products = [
      "sellerLogo" : "./public/RodiyahH-logo.jpg",
      "name" : "Era Reed Diffuser",
      "seller" : "RodiyahH",
-     "description" : "Era Car Diffuser",
+     "description" : "Era Reed Diffuser - Magic in the Air",
      "category" : "home",
      "stock" : 6,
      "rating" : 0,
